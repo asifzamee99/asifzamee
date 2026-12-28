@@ -6,7 +6,7 @@
 <title>Asif Abdullah Zamee, electrical engineer in Dhaka</title>
 <meta name="description" content="Electrical engineer working on EV batteries, CAN networks and embedded hardware. Previously at Palki Motors, and project lead on PyroSentry. Based in Dhaka, Bangladesh.">
 <link rel="canonical" href="https://asifzamee99.github.io/asifzamee/">
-<meta name="theme-color" content="#0b4b38">
+<meta name="theme-color" content="#050b16">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Asif Abdullah Zamee, electrical engineer">
 <meta property="og:description" content="EV batteries, CAN networks and embedded hardware. See the work and download the resume.">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://asifzamee99.github.io/asifzamee/assets/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
@@ -64,20 +64,44 @@
     <img class="portrait" src="assets/img/asif-zamee.webp" width="458" height="458" alt="Portrait of Asif Abdullah Zamee">
   </section>
 
-  <section class="wrap frame" aria-labelledby="frame-title">
-    <div class="frame-head">
-      <div>
-        <h2 id="frame-title">This is how the parts of an electric car talk</h2>
-        <p>A real CAN bus frame, worked out bit by bit in your browser. The two lines are the two wires.</p>
+  <section id="drive" class="wrap drive" aria-labelledby="drive-title">
+    <header class="section-head">
+      <h2 id="drive-title">Drive the car, watch the data</h2>
+      <p class="lead">An electric car reports everything as raw bytes on its CAN bus. At Palki Motors I built a dashboard to decode them. Here is a small working version, running on a simulated car.</p>
+    </header>
+    <div class="panel console">
+      <div class="car">
+        <div class="dial">
+          <svg viewBox="0 0 200 150" aria-hidden="true">
+            <path class="track" d="M31 135a80 80 0 1 1 138 0" pathLength="100"/>
+            <path class="value" id="arc" d="M31 135a80 80 0 1 1 138 0" pathLength="100" stroke-dasharray="0 200"/>
+          </svg>
+          <p><strong id="speed">0</strong> km/h</p>
+        </div>
+        <button id="pedal" class="button" type="button">Hold to accelerate</button>
+        <p class="amps" id="amps">Drawing 0 A</p>
+        <svg class="strip" viewBox="0 0 89 40" preserveAspectRatio="none" role="img" aria-label="Battery current over the last few seconds"><line x1="0" x2="89" y1="30" y2="30"/><polyline id="plot"/></svg>
       </div>
-      <div class="field">
-        <label for="message">Put your own message on the bus</label>
-        <input id="message" type="text" maxlength="8" value="I'm ASIF" autocomplete="off" spellcheck="false" aria-describedby="readout">
+      <div class="bus">
+        <table>
+          <caption>Messages on the bus</caption>
+          <thead><tr><th scope="col">From</th><th scope="col" class="id">ID</th><th scope="col">Raw bytes</th><th scope="col">Decoded</th></tr></thead>
+          <tbody id="frames"></tbody>
+        </table>
+      </div>
+      <div class="battery">
+        <div class="cells-head"><h3>Battery cells</h3><p>Spread <b id="spread">0 mV</b></p></div>
+        <div id="cells" aria-hidden="true"></div>
+        <div class="charge"><span>Charge</span><span class="bar"><i id="socbar"></i></span><b id="soc">78%</b></div>
+      </div>
+      <div class="faults">
+        <h3>Cause a fault</h3>
+        <label><input type="checkbox" id="weak"> Weaken one cell</label>
+        <label><input type="checkbox" id="low"> Run the battery low</label>
+        <p id="alert" role="status">All readings normal.</p>
       </div>
     </div>
-    <div class="scope"><svg id="trace" role="img" aria-label="CAN bus voltage trace"></svg></div>
-    <p class="legend"><span class="key high">CAN high</span><span class="key low">CAN low</span><span id="readout"></span></p>
-    <noscript><p>Turn on JavaScript to see the live trace.</p></noscript>
+    <noscript><p>Turn on JavaScript to drive the car.</p></noscript>
   </section>
 </div>
 
@@ -94,8 +118,16 @@
     <div><dt>Vehicle testing</dt><dd>Ran diagnostics and tests of acceleration, braking and centre of gravity, and wrote the engineering reports.</dd></div>
     <div><dt>Range and cooling</dt><dd>Estimated driving range and calculated air conditioning loads to support efficiency work.</dd></div>
   </dl>
+  <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the engineering work at Palki Motors</span></summary>
+      <dl>
+        <div><dt>Battery management</dt><dd>The work covered initialising, configuring and troubleshooting BMS units, then aligning their limits with the charger and motor controller so that all three agree on voltage, current and temperature cut-offs. Discharge tests logged voltage, current, temperature and capacity in real time.</dd></div>
+        <div><dt>Why balancing matters</dt><dd>Cells in series share the same current, so the weakest one ends every charge and discharge early. Keeping cell voltages together recovers usable capacity, slows ageing and keeps each cell inside its safe window.</dd></div>
+        <div><dt>CAN integration</dt><dd>The battery, onboard charger and motor controller share one differential pair at 250 kbit/s, using CAN 2.0B extended frames in a J1939 layout. Integration means matching bit rate, identifiers, byte order and scaling across every node.</dd></div>
+        <div><dt>Harness sizing</dt><dd>Conductor size follows from each circuit’s continuous and peak current, then gets checked against voltage drop over the run, insulation temperature and fuse rating. The fuse must always open before the wire is damaged.</dd></div>
+        <div><dt>Range and HVAC</dt><dd>Range is usable pack energy divided by consumption per kilometre: rolling resistance, aerodynamic drag, gradient and auxiliary loads. Air conditioning is a major auxiliary load, so its heat-load calculation feeds straight into the range estimate.</dd></div>
+      </dl></details>
 
-  <article class="tool">
+  <article class="tool panel">
     <div>
       <h3>A live dashboard for raw CAN data</h3>
       <p>Reading a car’s bus traffic as raw hex is slow and easy to get wrong. I wrote a Python tool that decodes it as it arrives and plots what matters, so faults show up in one place and every session is saved for later analysis.</p>
@@ -106,6 +138,15 @@
       <li><strong>Decoder</strong> Python parses 29-bit J1939 frames, checking for new data every 50 ms</li>
       <li><strong>Dashboard</strong> Charge, current, temperatures and motor speed, with warnings below 20% charge or above 100 mV of cell imbalance</li>
     </ol>
+    <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the CAN dashboard</span></summary>
+      <dl>
+        <div><dt>Identifier parsing</dt><dd>Traffic is 29-bit extended CAN. The decoder splits each identifier into priority, parameter group and source address, then uses that to pick the right field map for the payload.</dd></div>
+        <div><dt>Signal decoding</dt><dd>Cell voltages arrive four to a frame as 16-bit little-endian integers at 1 mV per bit. Every other signal has its own scale and offset, held in modular decoders built from DBC definitions, so supporting a new controller means adding a table.</dd></div>
+        <div><dt>File-based streaming</dt><dd>The tool tails the logger’s output file every 50 ms and never talks to the hardware directly. That removes driver dependencies, lets it work with ECAN, SLCAN, PCAN, CANable or an ESP32, and leaves a full log to replay.</dd></div>
+        <div><dt>Threading</dt><dd>Parsing and plotting run on separate threads, so a burst of bus traffic does not freeze the interface.</dd></div>
+        <div><dt>ESP32 logger</dt><dd>An ESP32 with an SN65HVD230 transceiver reads frames at 250 kbit/s and sends the arbitration ID, length and payload to the host over UART. Data is exported to CSV and JSON.</dd></div>
+        <div><dt>Pack analysis</dt><dd>A companion script in pandas computes minimum, maximum and spread per cell. Under 50 mV counts as excellent balance, and anything above 100 mV is flagged.</dd></div>
+      </dl></details>
   </article>
 </section>
 
@@ -148,6 +189,17 @@
     </div>
   </div>
 
+  <details class="more panel"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about how PyroSentry works</span></summary>
+      <dl>
+        <div><dt>Detection model</dt><dd>YOLOv8s is a single-stage detector with about 11.2 million parameters and three detection heads for small, medium and large objects. We trained it on Google Colab with a T4 GPU, on a balanced Roboflow dataset of fire and non-fire images. The loss combines binary cross-entropy with Complete IoU for box regression.</dd></div>
+        <div><dt>Edge optimisation</dt><dd>The trained network was converted to NCNN, an inference framework built for ARM processors. That brought inference on the Raspberry Pi 5 down to 150 to 180 ms per frame. With active cooling, we saw no thermal throttling.</dd></div>
+        <div><dt>Targeting</dt><dd>A detection above 50% confidence produces a bounding box. Its coordinates are mapped to pan and tilt angles for the two servos, and the pump voltage is adjusted to reach the target.</dd></div>
+        <div><dt>Split control</dt><dd>The Raspberry Pi 5 handles vision, decisions and networking. An Arduino Nano handles the servos and actuators, so their timing does not depend on how busy the Pi is.</dd></div>
+        <div><dt>Control board</dt><dd>A two-layer board, 66.7 by 46.1 mm, that carries the relay module, status LEDs and buzzer, with connectors for the pump and signals. The circuit was simulated in Proteus before the hardware was built.</dd></div>
+        <div><dt>Test results</dt><dd>Precision was 94.0%, recall 94.4% and overall accuracy 92.8% across 754 samples. False alarms were 28 of 293 non-fire samples. Physical tests ran on campus under controlled conditions.</dd></div>
+        <div><dt>Alerting</dt><dd>Notifications go out through Pushbullet with the confidence level and time of detection. Detection and suppression run locally and need no cloud service.</dd></div>
+      </dl></details>
+
   <div class="pair">
     <figure><a class="photo" href="assets/img/pyrosentry-rig.webp" data-view><img src="assets/img/pyrosentry-rig.webp" width="1200" height="900" loading="lazy" alt="Test chamber with the nozzle mounted inside and a water tank alongside"></a><figcaption>The test chamber on campus, with its water supply</figcaption></figure>
     <figure><a class="photo" href="assets/img/pyrosentry-electronics.webp" data-view><img class="low" src="assets/img/pyrosentry-electronics.webp" width="1000" height="1333" loading="lazy" alt="Raspberry Pi, motor driver and relay wired together in a windowed enclosure"></a><figcaption>The prototype electronics in their enclosure</figcaption></figure>
@@ -161,26 +213,65 @@
     <article class="wide">
       <h3>AgriRover</h3><p class="when">Lead designer, 2023 to 2024</p>
       <p>An agricultural rover for precision pesticide spraying. I designed the onboard computer and its custom PCB, programmed the motor control, and set up the long-range LoRa link that carries commands out and system logs back to the base station.</p>
+      <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about AgriRover</span></summary>
+      <dl>
+        <div><dt>Control unit</dt><dd>An Arduino Nano runs the drive logic on a custom PCB designed in Altium Designer and fabricated by JLCPCB.</dd></div>
+        <div><dt>Drivetrain</dt><dd>An L298N dual H-bridge drives the motors. Direction pins set the polarity on each channel and PWM on the enable pins sets the speed.</dd></div>
+        <div><dt>Telemetry</dt><dd>LoRa uses chirp spread spectrum, which trades data rate for range and noise immunity. That suits short command and log packets crossing open fields with no Wi-Fi or mobile signal.</dd></div>
+        <div><dt>Ground station</dt><dd>The base station sends the operating signals and receives system logs, so faults can be diagnosed without walking out to the rover.</dd></div>
+      </dl></details>
     </article>
     <article>
       <h3>Classroom electrical redesign</h3><p class="when">BRAC University new campus, 2024</p>
       <p>A new layout for four adjacent classrooms in AutoCAD, with the electrical plan and conduit runs reworked and each change justified on engineering grounds.</p>
+      <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the classroom redesign</span></summary>
+      <dl>
+        <div><dt>Scope</dt><dd>Spatial layout, electrical points and conduit runs for four adjacent rooms on the new campus.</dd></div>
+        <div><dt>Drawing method</dt><dd>Architecture, electrical layout and conduit sit on separate AutoCAD layers, so routes can be checked against each other before anything is fixed.</dd></div>
+        <div><dt>Justification</dt><dd>Each change to the original plan was argued on space efficiency, movement of people and electrical design.</dd></div>
+      </dl></details>
     </article>
     <article>
       <h3>Local smart home hub</h3><p class="when">ESP32, ESPHome, Home Assistant</p>
       <p>A four-channel relay controller for home appliances that runs entirely on the home network and holds its last state if the Wi-Fi drops.</p>
+      <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the smart home hub</span></summary>
+      <dl>
+        <div><dt>Firmware</dt><dd>The ESP32 runs ESPHome, with the hardware defined in YAML and updates delivered over the air.</dd></div>
+        <div><dt>Integration</dt><dd>Home Assistant finds the device through ESPHome’s native API, so there is no MQTT broker and no cloud account.</dd></div>
+        <div><dt>Isolation</dt><dd>The relay module separates the low-voltage control side from the mains side, with fail-safe states set in the firmware.</dd></div>
+        <div><dt>Lesson learned</dt><dd>Random reboots came from a weak phone charger. A dedicated 5 V supply fixed them. Solid state relays are the next step, for silent switching.</dd></div>
+      </dl></details>
     </article>
     <article>
       <h3>PC hardware monitor</h3><p class="when">ESP32, Python, PyQt</p>
       <p>LEDs that show processor and graphics load over the network, driven by a custom ESPHome component, with a desktop telemetry dashboard to match.</p>
+      <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the PC hardware monitor</span></summary>
+      <dl>
+        <div><dt>Collector</dt><dd>A Python thread samples the processor through psutil and the graphics card through NVIDIA’s NVML five times a second.</dd></div>
+        <div><dt>Link</dt><dd>Each sample goes to the ESP32 as a tiny UDP packet. A lost packet does not matter, because a fresh one follows 200 ms later.</dd></div>
+        <div><dt>Firmware</dt><dd>A custom ESPHome external component, udp_telemetry, parses the packet and drives the load LEDs.</dd></div>
+        <div><dt>Desktop view</dt><dd>A PyQt5 and PyQtGraph window shows live gauges and 60 seconds of history for load, memory, power, temperature and each core.</dd></div>
+      </dl></details>
     </article>
     <article>
       <h3>Electronic voting machine</h3><p class="when">ATmega32, 2023</p>
       <p>Button voting with automatic counting. An LCD shows the running totals and the winner.</p>
+      <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the voting machine</span></summary>
+      <dl>
+        <div><dt>Inputs</dt><dd>Four push buttons: three cast votes and one resets the count.</dd></div>
+        <div><dt>Firmware</dt><dd>The voting logic and user interface run on a single ATmega32. A vote has to register once per press, however long the button is held.</dd></div>
+        <div><dt>Display</dt><dd>A character LCD shows total votes, individual counts and the winner in real time.</dd></div>
+      </dl></details>
     </article>
     <article>
       <h3>Op-amp light dimmer</h3><p class="when">Analog design</p>
       <p>An open-loop circuit that takes a 12 V, 10 W DC lamp from 20% to 80% brightness.</p>
+      <details class="more"><summary><span class="closed">Read more</span><span class="opened">Show less</span><span class="sr"> about the op-amp dimmer</span></summary>
+      <dl>
+        <div><dt>Open-loop operation</dt><dd>Without feedback, an op-amp’s very high gain drives its output to one supply rail or the other, so it behaves as a comparator.</dd></div>
+        <div><dt>Dimming</dt><dd>Switching the lamp fully on and off at a varying duty cycle changes its average power, and wastes far less heat than dropping the voltage across a resistor.</dd></div>
+        <div><dt>Load</dt><dd>A 12 V, 10 W DC lamp draws about 0.83 A at full power.</dd></div>
+      </dl></details>
     </article>
   </div>
 </section>
@@ -218,8 +309,8 @@
       <h2>Resume</h2>
       <p class="lead">The essentials on one page, ready to forward or print.</p>
       <p class="actions">
-        <a class="button dark" href="resume.pdf" download="Asif_Abdullah_Zamee_Resume.pdf">Download resume</a>
-        <a class="button outline" href="resume.pdf">Open in browser</a>
+        <a class="button" href="resume.pdf" download="Asif_Abdullah_Zamee_Resume.pdf">Download resume</a>
+        <a class="button quiet" href="resume.pdf">Open in browser</a>
       </p>
       <p class="small">PDF, A4. Updated December 2026.</p>
     </div>
@@ -253,7 +344,7 @@
 </footer>
 
 <dialog id="viewer" aria-label="Photo"><img src="data:," alt=""><form method="dialog"><button>Close</button></form></dialog>
-<script src="assets/can.js"></script>
+<script src="assets/drive.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
