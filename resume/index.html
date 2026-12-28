@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Asif Abdullah Zamee, Electrical Engineer, Resume</title>
+<style>
+/* Source of ../resume.pdf. Edit here, open in Chrome, then print to PDF on A4 with no margins. */
+@font-face { font-family: Barlow; font-weight: 400; src: url(../assets/fonts/barlow-latin-400-normal.woff2); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(../assets/fonts/barlow-latin-600-normal.woff2); }
+@font-face { font-family: "Barlow SC"; font-weight: 600; src: url(../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2); }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 210mm; min-height: 297mm; margin: 0 auto; font: 400 9.5pt/1.32 Barlow, sans-serif; color: #10231c; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+header { background: #0b4b38; color: #f4f8f3; padding: 8mm 14mm 6mm; border-bottom: 1.2mm solid #f7ca1e; }
+h1 { font: 600 27pt/1 "Barlow SC", sans-serif; }
+header .role { font-size: 11.5pt; margin: 1.6mm 0 2.6mm; }
+header ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6mm 3mm; font-size: 9.4pt; }
+main { padding: 4.5mm 14mm 6mm; }
+h2 { font: 600 13.5pt/1 "Barlow SC", sans-serif; color: #0b4b38; border-bottom: .3mm solid #0b4b38; padding-bottom: 1.1mm; margin: 3.3mm 0 1.7mm; }
+main h2:first-child { margin-top: 0; }
+.head { display: flex; justify-content: space-between; gap: 6mm; }
+h3 { font: 600 10.3pt/1.3 Barlow, sans-serif; }
+strong { font-weight: 600; }
+.date { white-space: nowrap; color: #4b5e55; }
+.org { color: #4b5e55; }
+main ul { padding-left: 3.8mm; margin: .7mm 0 1.9mm; }
+main li { padding-left: .6mm; }
+main li::marker { color: #0b4b38; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-weight: 600; width: 42mm; vertical-align: top; }
+td, th { padding: .35mm 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Asif Abdullah Zamee</h1>
+  <p class="role">Electrical Engineer, EV Systems and Embedded Hardware. Dhaka, Bangladesh</p>
+  <ul>
+    <li><a href="tel:+8801641640716">+880 1641 640716</a></li>
+    <li><a href="mailto:asif.zamee@gmail.com">asif.zamee@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/asif-abdullah-zamee/">linkedin.com/in/asif-abdullah-zamee</a></li>
+    <li><a href="https://asifzamee99.github.io/asifzamee/">asifzamee99.github.io/asifzamee</a></li>
+  </ul>
+</header>
+<main>
+<h2>Experience</h2>
+<div class="head"><h3>Electrical Engineer I, EV Systems and Embedded Engineering</h3><span class="date">Aug 2025 – Nov 2025</span></div>
+<p class="org">Palki Motors Limited, Dhaka</p>
+<ul>
+  <li>Calibrated and optimised the battery management system (BMS), including cell-balancing parameters, and developed QA test protocols for battery safety and longevity.</li>
+  <li>Designed and integrated the vehicle CAN network, and tuned motor controller and charger parameters to improve performance.</li>
+  <li>Built a Python dashboard that decodes J1939 CAN data live from the BMS, onboard charger and motor controller, with fault alerts and session logging.</li>
+  <li>Developed and debugged ESP32 firmware for the odometer, adding BLE for wireless BMS monitoring.</li>
+  <li>Designed vehicle wiring harnesses with load-based conductor sizing to reduce fault risk and meet EV safety requirements.</li>
+  <li>Ran vehicle diagnostics and performance tests (acceleration, braking, centre of gravity) and wrote the engineering reports.</li>
+  <li>Carried out range estimation studies and AC/HVAC load calculations to support efficiency improvements.</li>
+</ul>
+<h2>Projects</h2>
+<div class="head"><h3>PyroSentry, camera-based fire detection and suppression</h3><span class="date">2024 – 2025</span></div>
+<p class="org">Project lead, final year design project. First Runners-Up, BRAC University FYDP Showcase</p>
+<ul>
+  <li>Trained a YOLOv8s model that classified 93% of 754 test samples correctly, catching 435 of 461 fires.</li>
+  <li>Converted it to NCNN to run on a Raspberry Pi 5 at about 6 frames a second, with 150–180 ms inference.</li>
+  <li>Integrated a two-axis servo nozzle, 12 V pump and phone alerts, and designed the control PCB in EasyEDA.</li>
+</ul>
+<div class="head"><h3>AgriRover, agricultural rover</h3><span class="date">2023 – 2024</span></div>
+<p class="org">Lead designer</p>
+<ul>
+  <li>Designed the onboard computer architecture for autonomous navigation and precision pesticide spraying.</li>
+  <li>Implemented two-way system-log communication between rover and base station for remote diagnostics.</li>
+  <li>Designed custom multi-layer PCBs using EasyEDA, Proteus and Altium Designer.</li>
+</ul>
+<div class="head"><p><strong>Campus classroom redesign.</strong> Reworked the layout, electrical plan and conduit runs for four classrooms in AutoCAD.</p><span class="date">2024</span></div>
+<div class="head"><p><strong>Electronic voting machine.</strong> Programmed an ATmega32 with automatic counting and live LCD results.</p><span class="date">2023</span></div>
+<h2>Education</h2>
+<div class="head"><h3>BSc in Electrical and Electronic Engineering, BRAC University</h3><span class="date">Graduated 2025</span></div>
+<p>Major in Robotics and Intelligent Systems. CGPA 3.29 / 4.00</p>
+<p>Coursework: power systems, control systems, embedded system design, PCB design and fabrication, signal processing, communication engineering, modelling and simulation, machine learning, neural networks, engineering project management</p>
+<h2>Skills</h2>
+<table>
+  <tr><th>EV and power</th><td>BMS calibration, cell balancing, CAN integration, motor controller and charger tuning, wiring harness design, vehicle diagnostics, HVAC load calculation</td></tr>
+  <tr><th>Embedded and hardware</th><td>ESP32, Raspberry Pi, Arduino, ATmega32, CAN, BLE, UART, SPI, I2C, sensor and actuator interfacing</td></tr>
+  <tr><th>PCB and drafting</th><td>Altium Designer, EasyEDA, Proteus, AutoCAD</td></tr>
+  <tr><th>Programming</th><td>C, C++, Python, MATLAB</td></tr>
+  <tr><th>Machine learning</th><td>YOLOv8, U-Net, computer vision, NCNN edge deployment, dataset preparation and evaluation</td></tr>
+</table>
+<h2>Leadership</h2>
+<div class="head"><h3>Founder and community manager, Honda Vezel Bangladesh Owners Group</h3><span class="date">2022 – Present</span></div>
+<p>Built the country’s largest Vezel owners’ community, with thousands of members sharing hybrid troubleshooting and parts.</p>
+<div class="head" style="margin-top:1.4mm"><h3>Director, Photography and Graphics, BRAC University EEE Club</h3><span class="date">2022 – 2024</span></div>
+<p>Led visual branding and organised three large events, covering logistics, sponsors and volunteers.</p>
+</main>
+</body>
+</html>
